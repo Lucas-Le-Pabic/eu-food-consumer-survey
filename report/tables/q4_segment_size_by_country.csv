@@ -1,0 +1,10 @@
+country,variable,pct,ci_low,ci_high,n_eff
+France,seg_Health-first,23.1,20.3,26.0,868.1
+France,seg_Origin and value,32.5,29.3,35.6,868.1
+France,seg_Price and taste,44.4,41.1,47.7,868.1
+Germany,seg_Health-first,30.9,28.4,33.4,1321.6
+Germany,seg_Origin and value,28.4,25.9,30.8,1321.6
+Germany,seg_Price and taste,40.7,38.1,43.4,1321.6
+Spain,seg_Health-first,37.6,34.5,40.6,974.8
+Spain,seg_Origin and value,22.3,19.7,24.9,974.8
+Spain,seg_Price and taste,40.1,37.1,43.2,974.8

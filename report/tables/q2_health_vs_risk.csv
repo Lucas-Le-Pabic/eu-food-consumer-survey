@@ -1,0 +1,7 @@
+country,variable,pct,ci_low,ci_high,n_eff
+France,more_health,47.3,43.9,50.6,851.2
+France,more_risk,19.5,16.8,22.2,851.2
+Germany,more_health,44.5,41.8,47.2,1272.2
+Germany,more_risk,21.0,18.8,23.3,1272.2
+Spain,more_health,30.8,27.9,33.7,963.2
+Spain,more_risk,18.1,15.6,20.5,963.2

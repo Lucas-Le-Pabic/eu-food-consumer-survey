@@ -1,0 +1,10 @@
+country,variable,diff_pts_interested_minus_not,p_raw,p_holm
+France,trusts_eu_institutions,3.4262,0.4016,1.0
+France,trusts_national_authorities,3.5892,0.3544,1.0
+France,src_institutional_sites,12.3938,0.0,0.0
+Germany,trusts_eu_institutions,4.3092,0.1412,0.8473
+Germany,trusts_national_authorities,5.4736,0.0438,0.3064
+Germany,src_institutional_sites,9.0612,0.0,0.0001
+Spain,trusts_eu_institutions,4.1286,0.2622,1.0
+Spain,trusts_national_authorities,5.5458,0.1833,0.9163
+Spain,src_institutional_sites,-0.6446,0.8223,1.0

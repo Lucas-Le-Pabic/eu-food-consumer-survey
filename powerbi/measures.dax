@@ -1,0 +1,54 @@
+// Power BI measures for the survey model (create them in a table named _Measures).
+// Valid when ONE indicator is in context (indicator on rows, axis or legend, or a visual-level filter).
+
+Weighted Sum = SUMX(fact_answer, fact_answer[value] * fact_answer[w])
+
+Weight Sum = SUM(fact_answer[w])
+
+Share = DIVIDE([Weighted Sum], [Weight Sum])
+
+Weight Sq = SUMX(fact_answer, fact_answer[w] ^ 2)
+
+Effective n = DIVIDE([Weight Sum] ^ 2, [Weight Sq])
+
+Unweighted n = COUNTROWS(fact_answer)
+
+SE = SQRT(DIVIDE([Share] * (1 - [Share]), [Effective n]))
+
+CI low = MAX(0, [Share] - 1.96 * [SE])
+
+CI high = MIN(1, [Share] + 1.96 * [SE])
+
+Small sample flag = IF([Unweighted n] < 100, "n < 100: do not interpret", BLANK())
+
+Respondents = DISTINCTCOUNT(fact_answer[response_id])
+
+// Wave comparison (cross-check of the Python tests, which are Holm-corrected)
+Share 2022 = CALCULATE([Share], dim_wave[wave_key] = 2022)
+Share 2025 = CALCULATE([Share], dim_wave[wave_key] = 2025)
+SE 2022 = CALCULATE([SE], dim_wave[wave_key] = 2022)
+SE 2025 = CALCULATE([SE], dim_wave[wave_key] = 2025)
+Change (pts) = ([Share 2025] - [Share 2022]) * 100
+Change SE (pts) = SQRT([SE 2025] ^ 2 + [SE 2022] ^ 2) * 100
+Change CI low (pts) = [Change (pts)] - 1.96 * [Change SE (pts)]
+Change CI high (pts) = [Change (pts)] + 1.96 * [Change SE (pts)]
+
+// Segment size: relies on the "Cost" indicator, which every respondent answered
+Segment share =
+DIVIDE(
+    CALCULATE([Weight Sum], dim_indicator[indicator] = "Cost"),
+    CALCULATE([Weight Sum], dim_indicator[indicator] = "Cost", ALL(dim_segment))
+)
+
+// Share of a segment that struggles to pay bills (profile card)
+Segment struggling with bills =
+DIVIDE(
+    CALCULATE([Weight Sum], dim_indicator[indicator] = "Cost", dim_bills[bills_hard] = "Struggles"),
+    CALCULATE([Weight Sum], dim_indicator[indicator] = "Cost", dim_bills[bills_hard] <> "No answer")
+)
+
+// Difference of shares between two trust indicators (page 3). The Python gap is a PAIRED estimate
+// with a bootstrap interval (61.3 / 56.9 / 32.3); this one differs by up to 0.3 point.
+Trust gap doctors minus industry (pts) =
+( CALCULATE([Share], dim_indicator[indicator] = "Doctors")
+  - CALCULATE([Share], dim_indicator[indicator] = "Food industry") ) * 100

@@ -1,0 +1,23 @@
+scenario,type,item,baseline_sig,scenario_sig,baseline_pts,scenario_pts
+B_no_lowcoop_long,change 2022-2025,Germany crit_ethics,True,False,-5.3,-4.4
+B_no_lowcoop_long,country test 2025,crit_cost France - Germany,False,True,,
+B_no_lowcoop_long,change 2022-2025,France trusts_food_industry,True,False,7.1,6.8
+B_no_lowcoop_long,change 2022-2025,Spain trusts_ngo,True,False,6.1,6.1
+B_no_lowcoop_long,change 2022-2025,Spain trusts_retailers,True,False,7.0,6.5
+B_no_lowcoop_long,change 2022-2025,Spain trusts_national_authorities,True,False,8.0,5.9
+B_no_lowcoop_long,country test 2025,trusts_journalists France - Germany,False,True,,
+B_no_lowcoop_long,country test 2025,trusts_farmers France - Germany,False,True,,
+B_no_lowcoop_long,country test 2025,trusts_doctors France - Germany,False,True,,
+B_no_lowcoop_long,change 2022-2025,Germany interest,True,False,-5.7,-3.8
+B_no_lowcoop_long,country test 2025,interest France - Germany,True,False,,
+C_no_flags,change 2022-2025,Germany crit_ethics,True,False,-5.3,-4.5
+C_no_flags,change 2022-2025,Spain crit_origin,True,False,-8.4,-6.9
+C_no_flags,country test 2025,crit_cost France - Germany,False,True,,
+C_no_flags,country test 2025,crit_cost Germany - Spain,False,True,,
+C_no_flags,change 2022-2025,France trusts_food_industry,True,False,7.1,6.9
+C_no_flags,change 2022-2025,Spain trusts_national_authorities,True,False,8.0,6.1
+C_no_flags,country test 2025,trusts_journalists France - Germany,False,True,,
+C_no_flags,country test 2025,trusts_farmers France - Germany,False,True,,
+C_no_flags,country test 2025,trusts_doctors France - Germany,False,True,,
+C_no_flags,change 2022-2025,Germany interest,True,False,-5.7,-3.9
+C_no_flags,country test 2025,interest France - Germany,True,False,,

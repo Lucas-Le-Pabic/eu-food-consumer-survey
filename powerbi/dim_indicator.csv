@@ -1,0 +1,44 @@
+indicator_key,block,indicator
+1,Purchase criteria,Cost
+2,Purchase criteria,Taste
+3,Purchase criteria,Safety
+4,Purchase criteria,Origin
+5,Purchase criteria,Nutrition
+6,Purchase criteria,Environment
+7,Purchase criteria,Ethics
+8,Trust in sources,NGOs
+9,Trust in sources,Influencers
+10,Trust in sources,University scientists
+11,Trust in sources,Industry scientists
+12,Trust in sources,Retailers
+13,Trust in sources,EU institutions
+14,Trust in sources,Journalists
+15,Trust in sources,National authorities
+16,Trust in sources,Food industry
+17,Trust in sources,Farmers
+18,Trust in sources,Consumer organisations
+19,Trust in sources,Doctors
+20,Information sources,Family and friends
+21,Information sources,Social media and blogs
+22,Information sources,Newspapers
+23,Information sources,Search engines
+24,Information sources,Television
+25,Information sources,Institutional websites
+26,Interest,Interested in food safety
+27,Health vs risk,More concerned about a healthy diet
+28,Health vs risk,More concerned about food risks
+29,Concerns,GM ingredients
+30,Concerns,Additives
+31,Concerns,Food poisoning
+32,Concerns,Pesticide residues
+33,Concerns,Antibiotic/hormone residues in meat
+34,Concerns,Environmental pollutants
+35,Concerns,Packaging materials
+36,Concerns,New biotechnology
+37,Concerns,Farm animal welfare
+38,Concerns,Animal diseases
+39,Concerns,Plant diseases
+40,Concerns,Nanotechnology
+41,Concerns,Poisonous moulds
+42,Concerns,Microplastics
+43,Concerns,Antibiotic-resistant bacteria

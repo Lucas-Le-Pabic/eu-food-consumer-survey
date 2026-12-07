@@ -1,0 +1,9 @@
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+powerbi/fact_answer.csv
+report/survey_explorer.xlsx
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

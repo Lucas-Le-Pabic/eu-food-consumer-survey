@@ -1,0 +1,10 @@
+scenario,country,cost_pct,best_quality_pct,cost_minus_quality,doctors_minus_industry,largest_segment,price_taste_pct,health_first_pct,origin_value_pct
+A_baseline,France,66.4,55.0,11.4,61.6,Price and taste,44.4,23.1,32.5
+A_baseline,Germany,61.8,43.1,18.7,56.9,Price and taste,40.7,30.9,28.4
+A_baseline,Spain,65.6,48.3,17.3,32.4,Price and taste,40.1,37.6,22.3
+B_no_lowcoop_long,France,66.3,55.9,10.4,62.5,Price and taste,43.3,23.5,33.2
+B_no_lowcoop_long,Germany,59.5,45.2,14.4,59.2,Price and taste,38.2,32.3,29.5
+B_no_lowcoop_long,Spain,64.8,49.1,15.6,33.1,Health-first,38.5,38.5,22.9
+C_no_flags,France,66.6,56.4,10.2,62.5,Price and taste,43.0,23.6,33.4
+C_no_flags,Germany,59.8,45.4,14.3,59.2,Price and taste,38.1,32.2,29.7
+C_no_flags,Spain,66.1,50.6,15.4,33.1,Health-first,38.0,38.2,23.7

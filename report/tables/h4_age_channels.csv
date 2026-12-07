@@ -1,0 +1,13 @@
+country,variable,diff_pts_young_minus_old,p_raw,p_holm
+France,src_social_media,39.4862,0.0,0.0
+France,trusts_influencers,9.558,0.0023,0.0094
+France,src_television,-23.3738,0.0,0.0
+France,src_newspapers,-5.9995,0.1115,0.1115
+Germany,src_social_media,29.1047,0.0,0.0
+Germany,trusts_influencers,10.2204,0.0001,0.0006
+Germany,src_television,-31.1321,0.0,0.0
+Germany,src_newspapers,-26.701,0.0,0.0
+Spain,src_social_media,31.7142,0.0,0.0
+Spain,trusts_influencers,9.9753,0.0061,0.0182
+Spain,src_television,-21.6036,0.0,0.0
+Spain,src_newspapers,-6.409,0.0272,0.0544

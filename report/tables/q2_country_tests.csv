@@ -1,0 +1,52 @@
+variable,pair,diff_pts,z,p_raw,p_holm,label
+concern_1,France - Germany,-0.0955,-0.0488,0.961,1.0,GM ingredients
+concern_1,France - Spain,8.0784,4.0961,0.0,0.0015,GM ingredients
+concern_1,Germany - Spain,8.174,4.624,0.0,0.0001,GM ingredients
+concern_2,France - Germany,16.959,8.0459,0.0,0.0,Additives
+concern_2,France - Spain,10.386,4.5356,0.0,0.0002,Additives
+concern_2,Germany - Spain,-6.573,-3.325,0.0009,0.0256,Additives
+concern_3,France - Germany,13.9766,7.0082,0.0,0.0,"Food poisoning (bacteria, viruses)"
+concern_3,France - Spain,0.5963,0.2655,0.7906,1.0,"Food poisoning (bacteria, viruses)"
+concern_3,Germany - Spain,-13.3803,-6.9761,0.0,0.0,"Food poisoning (bacteria, viruses)"
+concern_4,France - Germany,8.5524,3.8905,0.0001,0.0033,Pesticide residues
+concern_4,France - Spain,8.8418,3.7736,0.0002,0.005,Pesticide residues
+concern_4,Germany - Spain,0.2894,0.1367,0.8913,1.0,Pesticide residues
+concern_5,France - Germany,-14.2217,-6.8601,0.0,0.0,Antibiotic/hormone residues in meat
+concern_5,France - Spain,-2.4072,-1.1182,0.2635,1.0,Antibiotic/hormone residues in meat
+concern_5,Germany - Spain,11.8144,5.8004,0.0,0.0,Antibiotic/hormone residues in meat
+concern_6,France - Germany,7.9283,3.8614,0.0001,0.0036,"Environmental pollutants (fish, meat, dairy)"
+concern_6,France - Spain,10.347,4.8093,0.0,0.0001,"Environmental pollutants (fish, meat, dairy)"
+concern_6,Germany - Spain,2.4187,1.2921,0.1963,1.0,"Environmental pollutants (fish, meat, dairy)"
+concern_7,France - Germany,-0.4691,-0.2771,0.7817,1.0,Packaging materials in food
+concern_7,France - Spain,4.2887,2.5075,0.0122,0.2796,Packaging materials in food
+concern_7,Germany - Spain,4.7578,3.0857,0.002,0.0548,Packaging materials in food
+concern_8,France - Germany,-1.7245,-1.5506,0.121,1.0,New biotechnology (genome editing)
+concern_8,France - Spain,-3.301,-2.636,0.0084,0.2013,New biotechnology (genome editing)
+concern_8,Germany - Spain,-1.5765,-1.3055,0.1917,1.0,New biotechnology (genome editing)
+concern_9,France - Germany,-2.1466,-1.0267,0.3046,1.0,Farm animal welfare
+concern_9,France - Spain,12.9751,6.2705,0.0,0.0,Farm animal welfare
+concern_9,Germany - Spain,15.1217,8.122,0.0,0.0,Farm animal welfare
+concern_10,France - Germany,2.6871,1.4247,0.1542,1.0,Animal diseases
+concern_10,France - Spain,-14.3311,-6.6076,0.0,0.0,Animal diseases
+concern_10,Germany - Spain,-17.0182,-8.6648,0.0,0.0,Animal diseases
+concern_11,France - Germany,-3.0947,-2.9435,0.0032,0.0844,Plant diseases
+concern_11,France - Spain,-7.5199,-5.8172,0.0,0.0,Plant diseases
+concern_11,Germany - Spain,-4.4253,-3.3928,0.0007,0.0208,Plant diseases
+concern_12,France - Germany,-4.0738,-4.2265,0.0,0.0009,Nanotechnology
+concern_12,France - Spain,0.2591,0.3073,0.7586,1.0,Nanotechnology
+concern_12,Germany - Spain,4.3329,4.664,0.0,0.0001,Nanotechnology
+concern_13,France - Germany,-8.5496,-7.3643,0.0,0.0,Poisonous moulds
+concern_13,France - Spain,-3.4272,-3.1003,0.0019,0.0541,Poisonous moulds
+concern_13,Germany - Spain,5.1223,4.0324,0.0001,0.0019,Poisonous moulds
+concern_14,France - Germany,-2.7575,-1.2767,0.2017,1.0,Microplastics
+concern_14,France - Spain,2.992,1.3145,0.1887,1.0,Microplastics
+concern_14,Germany - Spain,5.7495,2.7745,0.0055,0.1382,Microplastics
+concern_15,France - Germany,-4.2164,-2.2219,0.0263,0.5784,Antibiotic-resistant bacteria
+concern_15,France - Spain,-0.2204,-0.1113,0.9114,1.0,Antibiotic-resistant bacteria
+concern_15,Germany - Spain,3.996,2.168,0.0302,0.6334,Antibiotic-resistant bacteria
+addressable_any,France - Germany,2.5426,1.9683,0.049,0.9807,addressable_any
+addressable_any,France - Spain,1.3545,0.9983,0.3181,1.0,addressable_any
+addressable_any,Germany - Spain,-1.188,-0.9162,0.3596,1.0,addressable_any
+systemic_any,France - Germany,1.8871,1.0276,0.3041,1.0,systemic_any
+systemic_any,France - Spain,1.2073,0.6171,0.5372,1.0,systemic_any
+systemic_any,Germany - Spain,-0.6798,-0.3787,0.7049,1.0,systemic_any

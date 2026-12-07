@@ -1,0 +1,22 @@
+variable,pair,diff_pts,z,p_raw,p_holm
+crit_ethics,France - Germany,-10.8427,-7.853,0.0,0.0
+crit_ethics,France - Spain,1.884,1.6466,0.0996,0.5978
+crit_ethics,Germany - Spain,12.7267,9.901,0.0,0.0
+crit_safety,France - Germany,-2.4115,-1.1201,0.2627,1.0
+crit_safety,France - Spain,-7.6396,-3.3057,0.0009,0.0104
+crit_safety,Germany - Spain,-5.2281,-2.4876,0.0129,0.1286
+crit_cost,France - Germany,4.5885,2.1984,0.0279,0.2513
+crit_cost,France - Spain,0.7945,0.3595,0.7192,1.0
+crit_cost,Germany - Spain,-3.794,-1.8734,0.061,0.4271
+crit_nutrition,France - Germany,-10.6405,-5.2794,0.0,0.0
+crit_nutrition,France - Spain,-20.3756,-9.2611,0.0,0.0
+crit_nutrition,Germany - Spain,-9.7351,-4.6736,0.0,0.0
+crit_taste,France - Germany,2.2877,1.049,0.2942,1.0
+crit_taste,France - Spain,3.6443,1.5639,0.1178,0.5978
+crit_taste,Germany - Spain,1.3565,0.6427,0.5204,1.0
+crit_origin,France - Germany,11.9128,5.4912,0.0,0.0
+crit_origin,France - Spain,22.3935,9.9117,0.0,0.0
+crit_origin,Germany - Spain,10.4807,5.1707,0.0,0.0
+crit_environment,France - Germany,3.151,1.9475,0.0515,0.4118
+crit_environment,France - Spain,10.1467,6.5593,0.0,0.0
+crit_environment,Germany - Spain,6.9958,5.4364,0.0,0.0

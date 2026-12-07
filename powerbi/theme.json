@@ -1,0 +1,18 @@
+{
+  "name": "Food survey portfolio",
+  "dataColors": ["#2B6CB0", "#718096", "#DD6B20", "#2F855A", "#C05621", "#805AD5", "#D69E2E", "#4A5568"],
+  "background": "#FFFFFF",
+  "foreground": "#1A202C",
+  "tableAccent": "#1A365D",
+  "good": "#2F855A",
+  "neutral": "#D69E2E",
+  "bad": "#C53030",
+  "maximum": "#1A365D",
+  "center": "#E2E8F0",
+  "minimum": "#FFFFFF",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1A365D"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#1A202C"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#1A365D"}
+  }
+}

@@ -1,0 +1,10 @@
+country,segment,pct_2022,pct_2025,change_pts,p_raw,p_holm
+France,Health-first,29.507,23.149,-6.358,0.003,0.025
+France,Price and taste,37.295,44.392,7.097,0.003,0.025
+France,Origin and value,33.198,32.459,-0.739,0.748,1.0
+Germany,Health-first,33.105,30.902,-2.203,0.229,0.916
+Germany,Price and taste,34.597,40.745,6.147,0.001,0.011
+Germany,Origin and value,32.297,28.353,-3.944,0.029,0.173
+Spain,Health-first,35.087,37.555,2.469,0.258,0.916
+Spain,Price and taste,39.16,40.141,0.981,0.659,1.0
+Spain,Origin and value,25.753,22.304,-3.449,0.075,0.376

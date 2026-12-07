@@ -1,0 +1,3 @@
+scenario,n,ARI_vs_baseline_segments,silhouette
+B_no_lowcoop_long,3220,0.725,0.306
+C_no_flags,3158,0.606,0.307

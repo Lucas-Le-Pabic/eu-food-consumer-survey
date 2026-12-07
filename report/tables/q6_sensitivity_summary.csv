@@ -1,0 +1,7 @@
+scenario,family,max_abs_share_shift_pts,median_abs_share_shift_pts,country_test_flips,change_sig_flips,max_abs_change_shift_pts
+B_no_lowcoop_long,criteria,2.27,0.84,1 of 21,1 of 21,2.07
+B_no_lowcoop_long,trust,2.48,0.5,3 of 36,4 of 36,2.34
+B_no_lowcoop_long,sources_interest,2.67,0.96,1 of 21,1 of 21,3.09
+C_no_flags,criteria,3.03,1.34,2 of 21,2 of 21,2.11
+C_no_flags,trust,2.29,0.52,3 of 36,2 of 36,2.18
+C_no_flags,sources_interest,2.88,1.32,1 of 21,1 of 21,3.32

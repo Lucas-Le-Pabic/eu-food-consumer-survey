@@ -1,0 +1,4 @@
+country,n_hard,n_not,diff_pts,p_raw,p_holm
+France,351,644,12.8576,0.0001,0.0001
+Germany,396,1100,21.1105,0.0,0.0
+Spain,291,701,17.055,0.0,0.0
