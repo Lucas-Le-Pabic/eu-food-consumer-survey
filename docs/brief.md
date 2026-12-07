@@ -102,4 +102,4 @@ Context only, not inputs to the analysis. Each figure carries its source; second
 
 Other context: EU annual inflation was 10.4 % in December 2022 (Eurostat, January 2023), after the 2022 survey fieldwork (March-April 2022) and before the 2025 one.
 
-**To add from the primary source:** annual food inflation by country for 2022 to 2025 (Eurostat HICP, food, datasets `prc_hicp_aind` or `prc_hicp_manr`).
+**Not included in this version:** annual food inflation by country for 2022 to 2025 (Eurostat HICP, food, datasets `prc_hicp_aind` or `prc_hicp_manr`).

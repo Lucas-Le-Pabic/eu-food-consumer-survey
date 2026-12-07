@@ -21,7 +21,7 @@ Figures below come from running the script on the downloaded file.
 | 14 | Inverted scales between versions | `QE6a` vs `QE6b` | - | `QE6T` used (harmonised: 1 = healthy diet, 5 = food risks) | Avoids mixing opposite coding |
 | 15 | Alternative age variables | `AGE`, `D11`, `D11R`, `D11bis`, `D11G` | - | `D11R` (7 groups) used | - |
 
-## Open points
-- [ ] Confirm weight definitions and `P4` unit in the survey documentation.
-- [ ] Explain the 33,043 vs 33,309 difference (or state it).
-- [x] Rerun main results without flagged respondents: done, see `notebooks/07_sensitivity.py` and `report/tables/q6_sensitivity_*.csv`.
+## Known unknowns
+- The survey documentation does not describe `weight` and `weight_germany` (2025) or the unit of `P4` (assumed minutes); their use is inferred from the 2022 datamap and from the sums of weights.
+- The downloaded 2025 file has 33,043 rows, while the Zenodo description announces 33,309 respondents; the difference is not explained.
+- The sensitivity analysis without flagged respondents is documented in `notebooks/07_sensitivity.py` and `report/tables/q6_sensitivity_*.csv`.
