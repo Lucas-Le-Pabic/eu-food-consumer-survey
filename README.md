@@ -1,4 +1,6 @@
-# European food consumers: what to test, where, and with whom
+# Which messages should a food brand test first in France, Germany and Spain?
+
+*A consumer insights case for Maison Verdier (fictional): insights and an A/B test plan from the EFSA Eurobarometer on Food Safety, 2022 and 2025.*
 
 > **Simulated business case on public data.** The client ("Maison Verdier") and its managers are fictional. The analysis uses the public EFSA Eurobarometer on Food Safety (2025 and 2022 waves). It describes **stated attitudes**, not purchases or sales, and no company data is used.
 
