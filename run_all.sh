@@ -10,6 +10,7 @@ python notebooks/04_segmentation.py
 python notebooks/03b_concerns.py       # needs the segments from 04
 python notebooks/05_price_module.py    # simulated data
 python notebooks/06_trends_2022_2025.py
+python src/make_figures.py   # final charts, drawn from the result tables
 python src/export_powerbi.py           # needs q5 tables from 06
 python notebooks/07_sensitivity.py     # needs the star schema from export_powerbi
 python notebooks/08_test_plan.py        # sample sizes (assumed baseline)

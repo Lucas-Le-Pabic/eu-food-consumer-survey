@@ -11,8 +11,6 @@ sys.path.insert(0, "src")
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-plt.rcParams.update({"font.size": 11})
 from sklearn.metrics import adjusted_rand_score
 from segmentation import gower_matrix, kmedoids, silhouette
 from analysis import prop_table, COUNTRIES
@@ -112,15 +110,3 @@ print("Smallest segment-country cell (unweighted n):",
       int(df.groupby(["country", "segment"]).size().min()))
 
 # %%
-colors = {"Health-first": "#2f855a", "Price and taste": "#805ad5", "Origin and value": "#c05621"}
-piv = size.pivot(index="country", columns="variable", values="pct")
-piv.columns = [c.replace("seg_", "") for c in piv.columns]
-piv = piv.loc[COUNTRIES]
-ax = piv.plot(kind="bar", stacked=True, figsize=(7, 4.5),
-              color=[colors[c] for c in piv.columns])
-ax.set_ylabel("% of adults (weighted)")
-ax.set_title("\"Price and taste\" is the largest segment, never a majority")
-plt.xticks(rotation=0)
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=9, frameon=False)
-plt.tight_layout()
-plt.savefig("report/figures/q4_segments_by_country.png", dpi=150)

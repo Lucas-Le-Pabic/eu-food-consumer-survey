@@ -10,8 +10,6 @@ sys.path.insert(0, "src")
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-plt.rcParams.update({"font.size": 11})
 from analysis import prop_table, country_tests, two_group_test, holm, COUNTRIES
 
 Path("report/figures").mkdir(parents=True, exist_ok=True)
@@ -51,23 +49,6 @@ tests = country_tests(df, cols + ["addressable_any", "systemic_any"])
 tests["label"] = tests["variable"].map(lambda v: LABELS.get(int(v.split("_")[1])) if v.startswith("concern_") else v)
 tests.round(4).to_csv("report/tables/q2_country_tests.csv", index=False)
 print(tests[tests.p_holm < 0.05].sort_values("p_holm")[["label", "pair", "diff_pts", "p_holm"]].round(3).to_string(index=False))
-
-# %%
-top = piv.mean(axis=1).drop(["addressable_any", "systemic_any"]).sort_values().tail(10).index
-colors = {"France": "#2b6cb0", "Germany": "#718096", "Spain": "#dd6b20"}
-fig, ax = plt.subplots(figsize=(8, 5.4))
-for k, c in enumerate(COUNTRIES):
-    s = t[t.country == c].set_index("label").loc[top]
-    y = np.arange(len(top)) + (k - 1) * 0.22
-    ax.errorbar(s["pct"], y, xerr=[s["pct"] - s["ci_low"], s["ci_high"] - s["pct"]],
-                fmt="o", color=colors[c], label=c, capsize=2)
-ax.set_yticks(range(len(top)))
-ax.set_yticklabels(top)
-ax.set_xlabel("% citing the topic (max. 5 answers), 95% CI")
-ax.set_title("Pesticide residues lead everywhere; local accents elsewhere")
-ax.legend()
-plt.tight_layout()
-plt.savefig("report/figures/q2_concerns.png", dpi=150)
 
 # %% [markdown]
 # ## 2. Health diet vs food risks (QE6T)

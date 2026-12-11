@@ -61,15 +61,15 @@ rec = [rh,
 story += [grid(rec, [0.6 * cm, 6.0 * cm, 5.4 * cm, 2.4 * cm, 3.0 * cm])]
 
 story += [P("4. Evidence and analysis", h),
-          pair("q1_cost_by_bills.png", 8.0 * cm, "q5_slope.png", 9.3 * cm, ca=8.1 * cm, cb_=9.3 * cm),
+          pair("5_cost_under_financial_strain.png", 8.0 * cm, "7_change_2022_2025.png", 9.3 * cm, ca=8.1 * cm, cb_=9.3 * cm),
           B("<b>Price pressure is widespread, rises under financial strain and grew since 2022.</b> Cost is cited by 74% to 78% of those who struggle to pay bills vs 56% to 62% of the others; since 2022 it rose in France (56% to 66%) and Germany (48% to 62%); origin fell in Germany (53% to 43%) and Spain (41% to 33%), nutrition stayed stable. "
             "<i>Probable cause (untested):</i> household budget pressure after the 2022 inflation peak.")]
 
-story += [pair("q1_criteria.png", 8.6 * cm, "q4_segments_by_country.png", 8.3 * cm, ca=8.7 * cm, cb_=8.7 * cm),
+story += [pair("1_criteria_top5.png", 8.6 * cm, "4_segments_by_country.png", 8.3 * cm, ca=8.7 * cm, cb_=8.7 * cm),
           B("<b>The quality criterion differs by country</b> (origin 55 / 43 / 33%, nutrition 27 / 38 / 48%; all gaps significant), so one pan-European quality message will not fit."),
-          B("<b>Three segments, one largest but never a majority.</b> \"Price and taste\" (40% to 44%): more financial strain (35% vs 26% to 29%), less interest in food safety (68% vs 81% to 82%). \"Health-first\" (23 / 31 / 38%) and \"Origin and value\" (32 / 28 / 22%) together make 56% to 60%. "
+          B("<b>Three segments, one largest but never a majority.</b> \"Price and taste\" (40% to 44%): more financial strain (35% vs 26% to 29%), less interest in food safety (68% vs 81% to 82%). \"Health-first\" (23 / 31 / 38%) and \"Origin and value\" (33 / 28 / 22%) together make 56% to 60%. "
             "Stability is moderate (ARI 0.48); in Spain the two largest segments are not distinguishable; origin is cited by 41% of \"Price and taste\" in France vs 14% in Spain."),
-          pair("q3_trust.png", 7.6 * cm, "q3_channels_by_age.png", 9.6 * cm, ca=7.8 * cm, cb_=9.6 * cm),
+          pair("2_trust_top5.png", 7.6 * cm, "6_channels_by_age.png", 9.6 * cm, ca=7.8 * cm, cb_=9.6 * cm),
           B("<b>Trust decides the messenger</b> (gaps with doctors of 61, 57 and 32 points) and <b>age decides the channel</b> (social media vs television move in opposite directions by 22 to 39 points)."),
           B("<b>Concerns are shared</b> (pesticide residues 52 / 44 / 43%) with local accents; respondents could only choose topics they had heard of."),
           B("<b>How it connects:</b> the largest segment is the most strained and the least interested in safety, so technical claims by the brand reach it poorly. Hence a value-based message, a third-party messenger where the industry is little trusted, and age-specific channels. "

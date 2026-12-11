@@ -55,8 +55,8 @@ Weighted shares of adults with 95 % confidence intervals. Seven visuals in all: 
 
 Cost is cited by 66 % (France), 62 % (Germany) and 66 % (Spain). Among adults who struggle to pay bills it is 74 %, 77 % and 78 %, against 62 %, 56 % and 61 % for the others (+13, +21 and +17 points, all significant). Since 2022 it rose in France (56 % to 66 %) and Germany (48 % to 62 %); Spain, already high, is stable.
 
-![Cost under financial strain](report/figures/q1_cost_by_bills.png)
-![Change since 2022](report/figures/q5_slope.png)
+![Cost under financial strain](report/figures/5_cost_under_financial_strain.png)
+![Change since 2022](report/figures/7_change_2022_2025.png)
 
 **Probable cause (hypothesis, untested):** pressure on household budgets after the 2022 inflation peak; interviews would test it. **Confidence:** high for the levels, moderate for the change (two waves, exploratory).
 
@@ -64,15 +64,15 @@ Cost is cited by 66 % (France), 62 % (Germany) and 66 % (Spain). Among adults wh
 
 Origin is cited by 55 % (France), 43 % (Germany) and 33 % (Spain); nutrition by 27 %, 38 % and 48 %. Every pairwise gap is significant after correction. Since 2022, origin fell in Germany and Spain while nutrition stayed stable, which makes nutrition the steadier angle there.
 
-![Purchase criteria by country](report/figures/q1_criteria.png)
+![Purchase criteria by country](report/figures/1_criteria_top5.png)
 
 **Confidence:** high for the gaps; the tests will show whether stated interest turns into intent.
 
 ### 4.3 Three segments: the largest is the least receptive to technical messages
 
-"Price and taste" is the largest segment (40 % to 44 %) but never a majority; it has more financial strain (35 % versus 26 % to 29 %) and less interest in food safety (68 % versus 81 % to 82 %). "Health-first" (23 % France, 31 % Germany, 38 % Spain) and "Origin and value" (32 %, 28 %, 22 %) add up to 56 % to 60 %.
+"Price and taste" is the largest segment (40 % to 44 %) but never a majority; it has more financial strain (35 % versus 26 % to 29 %) and less interest in food safety (68 % versus 81 % to 82 %). "Health-first" (23 % France, 31 % Germany, 38 % Spain) and "Origin and value" (33 %, 28 %, 22 %) add up to 56 % to 60 %.
 
-![Segments by country](report/figures/q4_segments_by_country.png)
+![Segments by country](report/figures/4_segments_by_country.png)
 
 **Confidence:** moderate (stability ARI 0.48, silhouette 0.31). In Spain, "Price and taste" (40 %) and "Health-first" (38 %) are not distinguishable. Profiles differ by country: origin is cited by 41 % of "Price and taste" in France versus 14 % in Spain.
 
@@ -80,7 +80,7 @@ Origin is cited by 55 % (France), 43 % (Germany) and 33 % (Spain); nutrition by 
 
 Doctors are trusted by 92 % to 97 % in each country. The food industry is trusted by 33 % in France, 35 % in Germany and 64 % in Spain: gaps with doctors of 61, 57 and 32 points.
 
-![Trust in sources](report/figures/q3_trust.png)
+![Trust in sources](report/figures/2_trust_top5.png)
 
 **Confidence:** high; Spain is borderline against the 30-point threshold of the brief.
 
@@ -88,13 +88,17 @@ Doctors are trusted by 92 % to 97 % in each country. The food industry is truste
 
 Social media is used to learn about food risks by 51 % of French 15-34 year olds against 12 % of those aged 55+ (Germany 41 % versus 11 %, Spain 44 % versus 12 %). Television is the reverse: 69 %, 62 % and 57 % of the 55+ against 45 %, 31 % and 35 % of the 15-34.
 
-![Channels by age](report/figures/q3_channels_by_age.png)
+![Channels by age](report/figures/6_channels_by_age.png)
 
 **Confidence:** high.
 
 ### 4.6 Concerns are shared, with local accents
 
-Pesticide residues lead everywhere (52 %, 44 %, 43 %). Additives matter more in France (45 % against 28 % in Germany), residues of antibiotics or hormones in meat in Germany (43 %), animal diseases in Spain (40 %). Respondents could only choose topics they had heard of, so gaps partly reflect awareness (chart in the [report](report/brand_report.pdf)).
+Pesticide residues lead everywhere (52 %, 44 %, 43 %). Additives matter more in France (45 % against 28 % in Germany), residues of antibiotics or hormones in meat in Germany (43 %), animal diseases in Spain (40 %). Respondents could only choose topics they had heard of, so gaps partly reflect awareness.
+
+![Concerns by country](report/figures/3_concerns_top5.png)
+
+*Charts 1, 2 and 3 show the top five; the full versions with all categories and a value table are in [`report/figures/additional/`](report/figures/additional/).*
 
 ### How the findings connect
 
@@ -181,13 +185,14 @@ The Zenodo page of the 2025 wave announces a slightly different respondent count
 
 | Table | Grain | Key columns |
 |---|---|---|
-| `fact_answer` | respondent x indicator (about 298,000 rows, 7,070 respondents, 43 indicators) | `response_id`, `wave_key`, `country_key`, `segment_key`, `age_key`, `gender_key`, `bills_key`, `indicator_key`, `value`, `w` |
+| `fact_answer` | respondent x indicator answered (about 298,000 rows, 43 indicators) | `respondent_key`, `indicator_key`, `is_selected` |
+| `dim_respondent` | one respondent (7,070 rows) | `respondent_key`, `response_id`, `wave_key`, `country_key`, `segment_key`, `age_key`, `gender_key`, `bills_key`, `weight` |
 | `dim_wave`, `dim_country`, `dim_segment` | one row per wave, country, segment | the matching `_key` |
 | `dim_age`, `dim_gender`, `dim_bills` | profile attributes | the matching `_key` |
 | `dim_indicator` | one row per indicator, with its block | `indicator_key` |
-| `agg_change` | indicator x country | change 2022-2025, interval, Holm p-value (from Python) |
+| `result_change_2022_2025` | indicator x country | change 2022-2025, interval, Holm p-value (from Python) |
 
-Joins: every `fact_answer` key to its dimension (many to one); `agg_change[country]` to `dim_country[country]`. "Don't know" answers are absent, so a weighted share is `SUM(value x w) / SUM(w)`. Details: [`docs/dashboard_spec.md`](docs/dashboard_spec.md).
+Joins: `fact_answer` to `dim_respondent` and to `dim_indicator`; each key of `dim_respondent` to its dimension (many to one); `result_change_2022_2025[country]` to `dim_country[country]`. The weight and the keys to the dimensions sit once on `dim_respondent`. "Don't know" answers are absent from `fact_answer`, so a weighted share is `SUM(is_selected x weight) / SUM(weight)`. Details: [`docs/dashboard_spec.md`](docs/dashboard_spec.md).
 
 ### G. Limitations
 

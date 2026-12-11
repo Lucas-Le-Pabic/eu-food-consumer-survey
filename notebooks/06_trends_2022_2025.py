@@ -11,8 +11,6 @@ sys.path.insert(0, "src")
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-plt.rcParams.update({"font.size": 11})
 from scipy import stats
 from cleaning import weighted_prop
 from analysis import holm, COUNTRIES
@@ -95,18 +93,3 @@ seg.round(3).to_csv("report/tables/q5_change_segments.csv", index=False)
 print(seg.round(1).to_string(index=False))
 
 # %%
-fig, axes = plt.subplots(1, 3, figsize=(12, 4.2), sharey=True)
-order = ["cost", "taste", "safety", "origin", "nutrition", "environment", "ethics"]
-for ax, c in zip(axes, COUNTRIES):
-    s = t_crit[t_crit.country == c].copy()
-    s["name"] = s["variable"].str.replace("crit_", "")
-    s = s.set_index("name").loc[order]
-    y = np.arange(len(order))
-    ax.errorbar(s["change_pts"], y, xerr=[s["change_pts"] - s["ci_low"], s["ci_high"] - s["change_pts"]],
-                fmt="o", color="#2b6cb0", capsize=2)
-    ax.axvline(0, color="grey", lw=1)
-    ax.set_yticks(y); ax.set_yticklabels(order)
-    ax.set_title(c); ax.set_xlabel("Change 2022 to 2025 (points)")
-plt.suptitle("Cost rose in France and Germany; origin fell in Germany and Spain (95% CI)", y=1.02)
-plt.tight_layout()
-plt.savefig("report/figures/q5_criteria_change.png", dpi=150, bbox_inches="tight")

@@ -1,13 +1,15 @@
 // Power BI measures for the survey model (create them in a table named _Measures).
+// Model: fact_answer (respondent_key, indicator_key, is_selected) -> dim_respondent (weight and keys to the
+// dimensions) -> dim_wave, dim_country, dim_segment, dim_age, dim_gender, dim_bills; fact_answer -> dim_indicator.
 // Valid when ONE indicator is in context (indicator on rows, axis or legend, or a visual-level filter).
 
-Weighted Sum = SUMX(fact_answer, fact_answer[value] * fact_answer[w])
+Weighted Sum = SUMX(fact_answer, fact_answer[is_selected] * RELATED(dim_respondent[weight]))
 
-Weight Sum = SUM(fact_answer[w])
+Weight Sum = SUMX(fact_answer, RELATED(dim_respondent[weight]))
 
 Share = DIVIDE([Weighted Sum], [Weight Sum])
 
-Weight Sq = SUMX(fact_answer, fact_answer[w] ^ 2)
+Weight Sq = SUMX(fact_answer, RELATED(dim_respondent[weight]) ^ 2)
 
 Effective n = DIVIDE([Weight Sum] ^ 2, [Weight Sq])
 
@@ -21,7 +23,11 @@ CI high = MIN(1, [Share] + 1.96 * [SE])
 
 Small sample flag = IF([Unweighted n] < 100, "n < 100: do not interpret", BLANK())
 
-Respondents = DISTINCTCOUNT(fact_answer[response_id])
+// Respondents in the current filter context (waves, countries, segments, ...)
+Respondents = COUNTROWS(dim_respondent)
+
+// Respondents who answered the selected indicator ("don't know" excluded)
+Respondents answering = DISTINCTCOUNT(fact_answer[respondent_key])
 
 // Wave comparison (cross-check of the Python tests, which are Holm-corrected)
 Share 2022 = CALCULATE([Share], dim_wave[wave_key] = 2022)
@@ -33,18 +39,19 @@ Change SE (pts) = SQRT([SE 2025] ^ 2 + [SE 2022] ^ 2) * 100
 Change CI low (pts) = [Change (pts)] - 1.96 * [Change SE (pts)]
 Change CI high (pts) = [Change (pts)] + 1.96 * [Change SE (pts)]
 
-// Segment size: relies on the "Cost" indicator, which every respondent answered
+// Segment size: weight of the respondents in the segment over the weight of all respondents in the same
+// country and wave (the segment filter is removed from the denominator)
 Segment share =
 DIVIDE(
-    CALCULATE([Weight Sum], dim_indicator[indicator] = "Cost"),
-    CALCULATE([Weight Sum], dim_indicator[indicator] = "Cost", ALL(dim_segment))
+    SUM(dim_respondent[weight]),
+    CALCULATE(SUM(dim_respondent[weight]), ALL(dim_segment))
 )
 
 // Share of a segment that struggles to pay bills (profile card)
 Segment struggling with bills =
 DIVIDE(
-    CALCULATE([Weight Sum], dim_indicator[indicator] = "Cost", dim_bills[bills_hard] = "Struggles"),
-    CALCULATE([Weight Sum], dim_indicator[indicator] = "Cost", dim_bills[bills_hard] <> "No answer")
+    CALCULATE(SUM(dim_respondent[weight]), dim_bills[bills_hard] = "Struggles"),
+    CALCULATE(SUM(dim_respondent[weight]), dim_bills[bills_hard] <> "No answer")
 )
 
 // Difference of shares between two trust indicators (page 3). The Python gap is a PAIRED estimate

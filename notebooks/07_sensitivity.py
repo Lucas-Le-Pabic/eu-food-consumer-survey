@@ -21,9 +21,9 @@ from segmentation import gower_matrix, kmedoids, silhouette
 Path("report/tables").mkdir(parents=True, exist_ok=True)
 d25 = pd.read_csv("data/processed/survey_clean.csv").assign(wave=2025)
 d22 = pd.read_csv("data/processed/survey_clean_2022.csv").assign(wave=2022)
-f = pd.read_csv("powerbi/fact_answer.csv")
+dr = pd.read_csv("powerbi/dim_respondent.csv")
 dseg = pd.read_csv("powerbi/dim_segment.csv").set_index("segment_key")["segment"]
-segmap = f.drop_duplicates("response_id").set_index("response_id")["segment_key"].map(dseg)
+segmap = dr.set_index("response_id")["segment_key"].map(dseg)
 for d in (d22, d25):
     d["segment"] = (d["wave"].astype(str) + "_" + d["Unique_ID"].astype(str)).map(segmap)
 

@@ -11,7 +11,8 @@ FONT = "Arial"
 d22 = pd.read_csv("data/processed/survey_clean_2022.csv").assign(wave=2022)
 d25 = pd.read_csv("data/processed/survey_clean.csv").assign(wave=2025)
 seg = pd.read_csv("data/processed/survey_segments.csv")
-f = pd.read_csv("powerbi/fact_answer.csv")
+f = (pd.read_csv("powerbi/fact_answer.csv").merge(pd.read_csv("powerbi/dim_respondent.csv"), on="respondent_key")
+     .rename(columns={"is_selected": "value", "weight": "w"}))
 dseg = pd.read_csv("powerbi/dim_segment.csv").set_index("segment_key")["segment"]
 
 # Segment per respondent (same assignment as the Power BI export): take it from the fact table keys

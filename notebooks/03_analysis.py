@@ -9,8 +9,6 @@ sys.path.insert(0, "src")
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-plt.rcParams.update({"font.size": 11})
 from analysis import prop_table, country_tests, paired_boot_diff, two_group_test, holm, COUNTRIES
 from cleaning import weighted_prop
 
@@ -35,21 +33,6 @@ tests1.round(4).to_csv("report/tables/q1_country_tests.csv", index=False)
 print(tests1.sort_values("p_holm").round(4).to_string(index=False))
 
 # %%
-fig, ax = plt.subplots(figsize=(7.5, 5.2))
-order = t1.groupby("variable")["pct"].mean().sort_values().index
-colors = {"France": "#2b6cb0", "Germany": "#718096", "Spain": "#dd6b20"}
-for k, c in enumerate(COUNTRIES):
-    s = t1[t1.country == c].set_index("variable").loc[order]
-    y = np.arange(len(order)) + (k - 1) * 0.22
-    ax.errorbar(s["pct"], y, xerr=[s["pct"] - s["ci_low"], s["ci_high"] - s["pct"]],
-                fmt="o", color=colors[c], label=c, capsize=2)
-ax.set_yticks(range(len(order)))
-ax.set_yticklabels([o.replace("crit_", "") for o in order])
-ax.set_xlabel("% of respondents citing the criterion (max. 3 answers), 95% CI")
-ax.set_title("Cost leads in every country; origin and nutrition differ")
-ax.legend()
-plt.tight_layout()
-plt.savefig("report/figures/q1_criteria.png", dpi=150)
 
 # %% [markdown]
 # ### H1 - Cost is cited more by people struggling to pay bills
@@ -78,20 +61,6 @@ print(t3.pivot(index="variable", columns="country", values="pct").round(1)
         .sort_values("France", ascending=False))
 
 # %%
-fig, ax = plt.subplots(figsize=(7.5, 5.6))
-order = t3.groupby("variable")["pct"].mean().sort_values().index
-for k, c in enumerate(COUNTRIES):
-    s = t3[t3.country == c].set_index("variable").loc[order]
-    y = np.arange(len(order)) + (k - 1) * 0.22
-    ax.errorbar(s["pct"], y, xerr=[s["pct"] - s["ci_low"], s["ci_high"] - s["pct"]],
-                fmt="o", color=colors[c], label=c, capsize=2)
-ax.set_yticks(range(len(order)))
-ax.set_yticklabels([o.replace("trusts_", "") for o in order])
-ax.set_xlabel("% who trust the source (excluding 'don't know'), 95% CI")
-ax.set_title("Doctors are trusted; the food industry mainly in Spain")
-ax.legend()
-plt.tight_layout()
-plt.savefig("report/figures/q3_trust.png", dpi=150)
 
 # %% [markdown]
 # ### H3 - Trust gap: food industry vs doctors and university scientists (paired bootstrap)
@@ -151,19 +120,6 @@ for (c, g), d in df[df.country.notna()].groupby(["country", "bills_group"]):
 cb = pd.DataFrame(rows)
 cb.round(1).to_csv("report/tables/q1_cost_by_bills_group.csv", index=False)
 print(cb.round(1).to_string(index=False))
-fig, ax = plt.subplots(figsize=(7, 4.2))
-w = 0.36
-for k, grp in enumerate(["Struggles to pay bills", "Almost never struggles"]):
-    s = cb[cb.group == grp].set_index("country").loc[COUNTRIES]
-    x = np.arange(3) + (k - 0.5) * w
-    ax.bar(x, s["pct"], width=w, color=["#c05621", "#a0aec0"][k], label=grp,
-           yerr=[s["pct"] - s["ci_low"], s["ci_high"] - s["pct"]], capsize=3)
-    for xi, v in zip(x, s["pct"]): ax.text(xi, 3, f"{v:.0f}%", ha="center", color="white", fontweight="bold")
-ax.set_xticks(range(3)); ax.set_xticklabels(COUNTRIES)
-ax.set_ylabel("% citing cost among purchase criteria"); ax.set_ylim(0, 110)
-ax.set_title("Cost is cited 13 to 21 points more under financial strain")
-ax.legend(loc="upper center", ncol=2, fontsize=9, frameon=False)
-plt.tight_layout(); plt.savefig("report/figures/q1_cost_by_bills.png", dpi=150)
 
 # %%
 rows = []
@@ -176,16 +132,3 @@ for c in COUNTRIES:
 ca = pd.DataFrame(rows)
 ca.round(1).to_csv("report/tables/q3_channels_by_age.csv", index=False)
 print(ca.round(1).to_string(index=False))
-fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
-for ax, lab in zip(axes, ["Social media and blogs", "Television"]):
-    for k, band in enumerate(["15-34", "55+"]):
-        s = ca[(ca.source == lab) & (ca.age_band == band)].set_index("country").loc[COUNTRIES]
-        x = np.arange(3) + (k - 0.5) * 0.36
-        ax.bar(x, s["pct"], width=0.36, color=["#2b6cb0", "#a0aec0"][k], label=band,
-               yerr=[s["pct"] - s["ci_low"], s["ci_high"] - s["pct"]], capsize=3)
-    ax.set_xticks(range(3)); ax.set_xticklabels(COUNTRIES); ax.set_title(lab)
-axes[0].set_ylabel("% using it to learn about food risks")
-axes[0].set_ylim(0, 90)
-axes[0].legend(title="Age", fontsize=9, loc="upper right")
-plt.suptitle("Social media reaches the 15-34, television the 55+ (95% CI)", y=1.0)
-plt.tight_layout(); plt.savefig("report/figures/q3_channels_by_age.png", dpi=150, bbox_inches="tight")
